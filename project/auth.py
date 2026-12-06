@@ -75,9 +75,7 @@ def login_user(username, password, path=USERS_FILE):
 
     return False, "Wrong username or password"
 def main():
-
     while True:
-
         print("\n1. Register")
         print("2. Log in")
         print("3. Exit")
@@ -88,11 +86,8 @@ def main():
 
             username = input("Enter username: ")
             password = input("Enter password: ")
-
             success, message = register_user(username, password)
-
             print(message)
-
         elif choice == "2":
 
             username = input("Enter username: ")
@@ -106,10 +101,7 @@ def main():
 
             print("Goodbye!")
             break
-
         else:
             print("Invalid choice. Try again.")
-
-
 if __name__ == "__main__":
     main()
