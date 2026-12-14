@@ -44,15 +44,18 @@ else:
             submitted = st.form_submit_button("Log in")
 
         if submitted:
-            ok, message = login_user(conn, username, password)
+            ok, message = login_user(username, password)
 
             if ok:
-                user = get_user(conn, username.strip())
-                log_in(user[1], user[3])
-                st.rerun()
+                user = user_exists(username.strip())
+
+                if user:
+                    log_in(username.strip(),"user")
+                    st.rerun()
+                else:
+                    st.error("User does not exist.")
             else:
                 st.error(message)
-
     # REGISTER TAB
     with register_tab:
         with st.form("register_form"):
@@ -72,7 +75,7 @@ else:
                 st.error("The two passwords do not match.")
             else:
                 ok, message = register_user(
-                    conn, new_name, new_password
+                    new_name, new_password
                 )
 
                 if ok:

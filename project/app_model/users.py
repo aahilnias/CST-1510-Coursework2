@@ -33,16 +33,15 @@ def user_exists(username, path=USERS_FILE):
     return False
 
 def register_user(username, password, path=USERS_FILE):
-    username = username.strip()
 
     if username == "" or "," in username:
-        return False, "Invalid username."
+        return (False, "Invalid username.")
 
     if len(password) < 8:
-        return False, "Password must be at least 8 characters."
+        return (False, "Password must be at least 8 characters.")
 
     if user_exists(username, path):
-        return False, "Username already exists."
+        return (False, "Username already exists.")
 
     path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -51,7 +50,7 @@ def register_user(username, password, path=USERS_FILE):
     with open(path, "a", encoding="utf-8") as file:
         file.write(f"{username},{hashed_password}\n")
 
-    return True, "Registration successful!"
+    return (True, "Registration successful!")
 
 
 def login_user(username, password, path=USERS_FILE):
